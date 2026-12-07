@@ -57,8 +57,8 @@ GitHub Pages builds `master` with its own Jekyll (the `github-pages` gem, Jekyll
 which is only for running the site locally. `.github/workflows/build.yml` runs that same Pages build on every pull
 request and push, so an error shows up as a failed check.
 
-`/cv/` is the CV page and links to `assets/Nabajit-Borah-CV.pdf`. To update the PDF, replace that file and keep
-its name. The old `/work/` and `/publications/` URLs redirect to `/cv/`.
+`/cv/` is the CV page. `assets/Nabajit-Borah-CV.pdf` is the PDF, linked from the home-page `cv` pill; to update it,
+replace that file and keep its name. The old `/work/` and `/publications/` URLs redirect to `/cv/`.
 
 ## PIK3CA sampling trajectories
 

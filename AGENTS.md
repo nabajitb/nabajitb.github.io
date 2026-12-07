@@ -69,7 +69,7 @@ URL (404), `/feed.xml`, `/feed/blogs.xml` and `/sitemap.xml` on the new host; th
 | `404.html` | "This page misfolded" page, protein animation in aggregate mode |
 | `feed.xml` | Replaces jekyll-feed's empty `/feed.xml` with the blogs feed |
 | `_data/*.yml` | Content: `projects`, `experience`, `publications`, `talks`, `photos` |
-| `assets/Nabajit-Borah-CV.pdf` | The PDF CV, linked from the top of `/cv/` and the home-page `cv` pill (replace the file, keep the name) |
+| `assets/Nabajit-Borah-CV.pdf` | The PDF CV, linked from the home-page `cv` pill (replace the file, keep the name) |
 | `_blogs/` | Posts collection (imported, see Writing below) |
 | `assets/css/style.css` | All global styles and the design tokens |
 | `assets/css/photos.css`, `assets/js/photos.js` | Photos page only |
