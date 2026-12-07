@@ -11,8 +11,6 @@ redirect_from:
   - /publications/
 ---
 
-<p class="more-link"><a href="{{ '/assets/Nabajit-Borah-CV.pdf' | relative_url }}">Download the PDF →</a></p>
-
 ## Projects {#projects}
 
 {% assign theses = site.data.projects | where_exp: "p", "p.thesis" %}
