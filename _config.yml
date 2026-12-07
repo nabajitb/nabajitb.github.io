@@ -75,10 +75,8 @@ exclude:
 navigation:
   - title: Home
     url: /
-  - title: Work
-    url: /work/
-  - title: Publications
-    url: /publications/
+  - title: CV
+    url: /cv/
   - title: Writing
     url: /blogs/
   - title: Photos

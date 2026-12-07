@@ -12,7 +12,7 @@ this file is the fuller map.
 - No bundler, no npm, no build step for CSS/JS. CSS and JS are plain files under `assets/`, loaded directly.
 - Local run: `bundle install && bundle exec jekyll serve`.
 - CI: `.github/workflows/build.yml` runs the real Pages build on every PR and push to `master`. It fails if a key page
-  is missing (`index`, `work`, `publications`, `blogs`, `photos`, `projects/pik3ca-benchmark`, `feed/blogs.xml`,
+  is missing (`index`, `cv`, `blogs`, `photos`, `projects/pik3ca-benchmark`, `feed/blogs.xml`,
   `sitemap.xml`) or if any photo lacks either thumbnail size.
 - `.github/workflows/posts-sync.yml` runs `scripts/import_posts.py` every Monday 03:17 UTC and commits new posts.
 - `scripts/` is excluded from the site build (see `exclude` in `_config.yml`).
@@ -39,16 +39,16 @@ What is tied to GitHub today, and what to do with each when moving:
 | Custom domain | none yet (no `CNAME` file) | On GitHub, a custom domain would need a `CNAME` file; elsewhere, set it in the host's dashboard. Keep the old `github.io` site up with redirects for a while if links point at it (GitHub Pages cannot do server redirects; leave a minimal Jekyll site with `redirect_from`/`redirect_to` pages, or meta refreshes, pointing at the new domain). |
 | Build check | `.github/workflows/build.yml` uses `actions/jekyll-build-pages` | Optional. Most hosts build each PR as a preview. To keep the checks, move the two shell checks (key pages exist, every photo has both thumbnails) into the host's build command after `jekyll build`, or keep this workflow if the code stays on GitHub. |
 | Weekly post import | `.github/workflows/posts-sync.yml` commits new posts into the repo | It only needs Python 3 + Pillow and push access. Keep it in GitHub Actions if the code stays on GitHub (the new host rebuilds on push), or run `python3 scripts/import_posts.py` from any scheduler (GitLab CI schedule, cron) and commit the result. |
-| Redirects (`/cv/`, `/about/` → `/work/` etc.) | jekyll-redirect-from | Portable: they are generated as HTML pages with a meta refresh. A host's `_redirects`/config could replace them with real 301s, but nothing has to change. |
+| Redirects (`/work/`, `/publications/`, `/about/` → `/cv/` etc.) | jekyll-redirect-from | Portable: they are generated as HTML pages with a meta refresh. A host's `_redirects`/config could replace them with real 301s, but nothing has to change. |
 | 404 page | `404.html` with `permalink: /404.html` | Netlify, Cloudflare Pages and Vercel pick up `/404.html` automatically; nginx/S3 need it set as the error document. |
-| Clean URLs (`/work/`) | `permalink: /:title/` writes `work/index.html` | Works anywhere that serves `index.html` for a folder. |
+| Clean URLs (`/cv/`) | `permalink: /:title/` writes `cv/index.html` | Works anywhere that serves `index.html` for a folder. |
 
 Not tied to GitHub: content, `_data`, CSS/JS, images, `scripts/`, the Bluesky lists, Medium/Substack feeds.
 Plugins used are all standard gems, so they work on any host that runs a normal Jekyll build.
 
 Migration checklist: set the host's build to `bundle exec jekyll build` → `_site` with `JEKYLL_ENV=production`;
 update `url`; regenerate link-preview cards; point the domain; decide where the build check and weekly import run;
-verify `/`, `/work/`, `/publications/`, `/blogs/`, `/photos/`, `/projects/pik3ca-benchmark/`, `/cv/`, a missing
+verify `/`, `/cv/`, `/blogs/`, `/photos/`, `/projects/pik3ca-benchmark/`, a missing
 URL (404), `/feed.xml`, `/feed/blogs.xml` and `/sitemap.xml` on the new host; then update this file and `README.md`.
 
 ## Repository map
@@ -61,16 +61,15 @@ URL (404), `/feed.xml`, `/feed/blogs.xml` and `/sitemap.xml` on the new host; th
 | `_layouts/blog_post.html` | Post page: meta line, auto table of contents (3+ headings), origin link, optional KaTeX (`math: true`) |
 | `_includes/pub.html` | One publication entry |
 | `index.md` | Home: profile, About, Currently, Bluesky Reading and Books lists |
-| `work.md` | Projects and experience (from `_data`), plus hand-written HTML for education, skills, leadership, volunteering and "Beyond the lab" |
-| `publications.md` | Book chapters (`_data/publications.yml`) and talks (`_data/talks.yml`) |
+| `cv.md` | The whole CV: projects and experience (from `_data`), book chapters and talks (`_data/publications.yml`, `_data/talks.yml`), plus hand-written HTML for education, skills, leadership, volunteering and "Beyond the lab". Lives at `/cv/`; `/work/` and `/publications/` redirect here |
 | `blogs.md` | Writing index ("Writing" in nav, URL `/blogs/`) |
 | `photos.md` | Photo wall |
 | `projects/pik3ca-benchmark.md` | Master's thesis page, with its own CSS/JS and data |
 | `assets/thesis.pdf` | Full thesis, linked from the thesis page |
-| `cv.md` | No layout, only `redirect_to` (jekyll-redirect-from): `/cv/` redirects to `assets/Nabajit-Borah-CV.pdf` (replace the PDF, keep the name) |
 | `404.html` | "This page misfolded" page, protein animation in aggregate mode |
 | `feed.xml` | Replaces jekyll-feed's empty `/feed.xml` with the blogs feed |
 | `_data/*.yml` | Content: `projects`, `experience`, `publications`, `talks`, `photos` |
+| `assets/Nabajit-Borah-CV.pdf` | The PDF CV, linked from the top of `/cv/` and the home-page `cv` pill (replace the file, keep the name) |
 | `_blogs/` | Posts collection (imported, see Writing below) |
 | `assets/css/style.css` | All global styles and the design tokens |
 | `assets/css/photos.css`, `assets/js/photos.js` | Photos page only |
@@ -95,7 +94,7 @@ Read by `_layouts/default.html` / `page.html`:
 - `description`, `image`: used by jekyll-seo-tag for link previews. Default card is `assets/og.png`. `image` can be a
   string or an object with `path` and `alt` (the thesis page uses the object form to give the card alt text).
 - `sitemap: false`: keeps a page out of `sitemap.xml` (used on `404.html`, `cv.md`, `feed.xml`, Substack posts).
-- `redirect_from`: old URLs (e.g. `work.md` keeps `/about/`, `/research/`, `/experience/`). `redirect_to` sends a
+- `redirect_from`: old URLs (e.g. `cv.md` keeps `/work/`, `/publications/`, `/about/`, `/research/`, `/experience/`). `redirect_to` sends a
   page elsewhere (`cv.md`).
 
 Nav comes from `navigation` in `_config.yml`. Nav labels are rendered lowercase. "Writing" hides itself when there
@@ -161,7 +160,7 @@ Rules:
   numbered; hidden ones still count (the home page's Reading and Books headings). Post body headings are never
   numbered. Use `###` for sub-headings that should not be numbered.
 - List rows (`.pub-item`) on publications and talks are numbered `[1]`, `[2]` in seal red by a CSS counter, like
-  references. On `/publications/` the count runs on from chapters into talks (a `.section` wrapper would restart it).
+  references. On `/cv/` the count runs on from chapters into talks (a `.section` wrapper would restart it).
   Writing rows use `.pub-item.post-item`, which drops the number ("posts are not citations"). Links in a row's
   `.pub-links` line get `[ ]` brackets in mono.
 - Chips use `<ul class="tag-list"><li>..</li></ul>`; side-by-side groups use `.skill-grid`; dated rows use
@@ -253,16 +252,16 @@ Removing a photo: delete its entry, `NNN.webp`, `thumbs/NNN.webp` and `thumbs-40
 
 - **Project / experience / publication / talk**: edit the matching `_data/*.yml`. List order is display order (no
   sorting). Fields the pages actually render:
-  - Thesis project (`thesis:` set; Theses block on `/work/`): `when`, `thesis`, `title`, `summary`, `cta`, `link`
+  - Thesis project (`thesis:` set; Theses block on `/cv/`): `when`, `thesis`, `title`, `summary`, `cta`, `link`
     (through `relative_url`). Other projects (compact rows): `when`, `title`, `outcome`, `where`, `methods`, optional
     `link` (used as is). `problem` is never shown.
   - Experience: `title`, `place`, `dates`, newest first (`start` and `log` are unused).
   - Publications: `title`, `authors` (HTML, own name in `<strong>`), `venue`, `doi` (`year`, `selected` unused).
   - Talks: `title`, `authors`, `venue`, `award`, `link`. The link label is hard-coded "linkedin post" in
-    `publications.md`; change it there if a link goes elsewhere (`short`, `date` unused).
+    `cv.md`; change it there if a link goes elsewhere (`short`, `date` unused).
 - **Currently line / About / profile photo**: `index.md` (photo is `assets/images/profile.webp`, 640x640 square).
   A job change touches two places: the Currently div in `index.md` and the top entry of `_data/experience.yml`.
-- **Education, skills, leadership, volunteering, languages, interests**: edit the HTML in `work.md` directly.
+- **Education, skills, leadership, volunteering, languages, interests**: edit the HTML in `cv.md` directly.
 - **CV**: replace `assets/Nabajit-Borah-CV.pdf`, same name.
 - **Writing**: posts are imported, not hand-written. `scripts/import_posts.py` pulls Medium (`@nabbo`) and Substack
   (`nabbo.substack.com`) RSS into `_blogs/<slug>.md` with images as WebP in `assets/images/blogs/<slug>/` plus

@@ -1,4 +1,4 @@
-# Projects on /work/. Fields: title, when, where, problem, methods (list), outcome, link (optional).
+# Projects on /cv/. Fields: title, when, where, problem, methods (list), outcome, link (optional).
 # thesis: "Master's thesis" / "Bachelor's thesis" puts the project in the Theses block at the top, with its
 # a one-line summary and cta, the link text. Everything else is listed as a compact row under Other projects.
 - title: "Benchmarking AI Tools for Mutation-Aware PIK3CA Recognition"

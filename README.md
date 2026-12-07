@@ -12,7 +12,7 @@ bundle install && bundle exec jekyll serve
 
 | Path | What it holds |
 | --- | --- |
-| `index.md`, `work.md`, `publications.md`, `blogs.md` | The top-level pages |
+| `index.md`, `cv.md`, `blogs.md` | The top-level pages |
 | `projects/` | Project pages (the PIK3CA thesis page, with its own `assets/css/pik3ca.css` and `assets/js/pik3ca.js`) |
 | `_data/` | Projects, experience, publications and talks, as YAML |
 | `_blogs/` | Posts, imported from [Medium](https://medium.com/@nabbo) and [Substack](https://nabbo.substack.com) weekly by `scripts/import_posts.py` |
@@ -57,7 +57,8 @@ GitHub Pages builds `master` with its own Jekyll (the `github-pages` gem, Jekyll
 which is only for running the site locally. `.github/workflows/build.yml` runs that same Pages build on every pull
 request and push, so an error shows up as a failed check.
 
-`/cv/` redirects to `assets/Nabajit-Borah-CV.pdf`. To update the CV, replace that file and keep its name.
+`/cv/` is the CV page and links to `assets/Nabajit-Borah-CV.pdf`. To update the PDF, replace that file and keep
+its name. The old `/work/` and `/publications/` URLs redirect to `/cv/`.
 
 ## PIK3CA sampling trajectories
 
